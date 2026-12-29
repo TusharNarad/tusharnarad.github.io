@@ -1,1008 +1,135 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tushar Narad — WordPress Developer</title>
-<meta name="description" content="Tushar Narad — WordPress Developer crafting custom themes, plugins and WooCommerce experiences. 40+ production websites delivered for clients in Australia, the US and India.">
-<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="16" height="16" rx="3" fill="%23070a14"/><g fill="%23e8b64c"><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="11" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/></g></svg>'>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tushar Narad, WordPress Developer</title>
+<meta name="description" content="WordPress developer building custom themes, plugins and WooCommerce stores. 40+ production websites.">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Outfit',sans-serif;background:#04050c;color:#eceaf6;overflow-x:hidden;cursor:none;-webkit-font-smoothing:antialiased}
-a{text-decoration:none;color:inherit}
-ul{list-style:none}
-button{border:none;background:none;font-family:inherit}
-img{display:block;max-width:100%}
-::selection{background:rgba(232,182,76,.28);color:#fff}
+:root{--bg:#06060e;--card:#0d0d1c;--tx:#eef0ff;--mu:#9a9fc4;--cy:#22e6ff;--pk:#ff3d81;--lm:#a3ff12;--px:'Press Start 2P',monospace}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--tx);font:300 1rem/1.75 Outfit,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:2px solid var(--lm);outline-offset:3px}
+canvas{position:fixed;inset:0;z-index:-1}
+#bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--cy),var(--pk),var(--lm));z-index:9}
+nav{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 5vw;background:#06060ecc;backdrop-filter:blur(12px);z-index:8}
+.logo{font:1rem var(--px);color:var(--cy)}.logo img{height:42px;display:block}
+nav div{display:flex;gap:1.6rem;font:.55rem var(--px);overflow-x:auto}nav div a:hover{color:var(--cy)}
+section{padding:6rem 5vw;max-width:1280px;margin:auto;position:relative}
+h1,h2,h3{font-family:var(--px);line-height:1.5;font-weight:400}
+h2{font-size:clamp(1.3rem,3.6vw,2.3rem);margin-bottom:2.5rem;text-shadow:3px 3px 0 var(--pk)}
+h3{font-size:.8rem;margin-bottom:.6rem}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+h1{font-size:clamp(2.4rem,10vw,7rem);text-shadow:0 0 30px var(--cy),5px 5px 0 var(--pk)}
+.hero p{max-width:600px;color:var(--mu);margin:1.6rem 0}
+.btn{display:inline-block;font:.6rem var(--px);padding:1rem 1.4rem;border:2px solid var(--cy);color:var(--cy);margin:.4rem;transition:.2s}
+.btn:hover{background:var(--cy);color:var(--bg);box-shadow:0 0 28px var(--cy)}
+.float{position:absolute;font:.6rem var(--px);color:var(--lm);opacity:.6}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:2.5rem;margin-top:3rem}.stats b{display:block;font:1.4rem var(--px);color:var(--lm)}.stats span{color:var(--mu);font-size:.85rem}
+.quest{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center;margin-bottom:5rem}
+.quest:nth-of-type(even) .shot{order:2}
+.shot{display:block;aspect-ratio:16/10;border:1px solid #ffffff26;background:linear-gradient(135deg,#132a4a,#3a1030);overflow:hidden;position:relative;transition:transform .2s,box-shadow .3s;border-radius:10px}
+.shot:hover{box-shadow:0 0 50px #22e6ff55}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;position:relative;transition:transform .6s}.shot:hover img{transform:scale(1.06)}
+.quest p,.card p{color:var(--mu)}.tags{color:var(--cy);font-size:.85rem;margin:.8rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.2rem}
+.card{background:var(--card);border:1px solid #ffffff18;padding:1.4rem;border-radius:10px;transition:.3s}
+.card:hover{border-color:var(--cy);transform:translateY(-6px);box-shadow:0 14px 40px #22e6ff22}
+.card .shot{margin:-.6rem -.6rem 1rem;border-radius:6px}
+.skills{display:flex;flex-wrap:wrap;gap:.8rem}.skills button{font:500 .95rem Outfit;background:var(--card);color:var(--tx);border:1px solid #ffffff30;padding:.7rem 1.2rem;cursor:pointer;transition:.2s}
+.skills button:hover,.skills .on{border-color:var(--lm);color:var(--lm);box-shadow:0 0 18px #a3ff1255}
+ol{list-style:none;border-left:2px solid var(--pk)}ol li{padding:0 0 2.5rem 1.8rem;position:relative}ol li:before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;background:var(--cy);transform:rotate(45deg)}ol small{color:var(--lm)}
+.end{text-align:center}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+footer{text-align:center;color:var(--mu);padding:2rem;font-size:.85rem}
+@media(max-width:800px){.quest{grid-template-columns:1fr;gap:1.2rem}.quest:nth-of-type(even) .shot{order:0}.float,nav .logo span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+.logo img{background:#fff;padding:4px 8px;border-radius:6px}
+.shot{padding-top:24px;background-color:#1a1a30}.shot:before{content:"● ● ●";position:absolute;top:0;left:10px;font:10px/24px sans-serif;color:var(--pk);letter-spacing:3px}
+.shot img{transition:object-position 5s ease,opacity .6s;opacity:0}.shot img.ok{opacity:1}.shot:hover img{transform:none;object-position:bottom}
+.shot span{position:absolute;inset:24px 0 0;display:grid;place-items:center;font:.7rem/2 var(--px);text-align:center;padding:1rem;color:var(--cy)}.shot img.ok+span{display:none}
+.shot img{z-index:1}
+.wm{position:absolute;top:2rem;left:0;font:clamp(4rem,13vw,10rem)/1 var(--px);color:transparent;-webkit-text-stroke:1px #ffffff14;white-space:nowrap;pointer-events:none;z-index:-1}
+section{overflow:clip}
+.orb{position:fixed;width:45vw;height:45vw;border-radius:50%;z-index:-1;pointer-events:none;background:radial-gradient(circle,#22e6ff22,transparent 65%);top:5%;right:-10%}.orb+.orb{background:radial-gradient(circle,#ff3d8122,transparent 65%);top:60%;left:-15%}
+.mq{overflow:hidden;border-block:1px solid #ffffff18;background:var(--card);padding:1.2rem 0;font:.7rem var(--px);color:var(--mu);white-space:nowrap}.mq div{display:inline-block;animation:mq 28s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+.role{font:clamp(.65rem,2vw,1rem) var(--px);color:var(--lm);margin-top:1.5rem;min-height:2em}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+nav div a.on{color:var(--lm)}
+@media(prefers-reduced-motion:reduce){.mq div{animation:none}}
+</style></head><body>
+<canvas id="fx"></canvas><i class="orb" data-o="-.08"></i><i class="orb" data-o="-.15"></i><div id="bar"></div>
+<nav><a class="logo" href="#top"><img src="logo.png" alt="Tushar Narad" onerror="this.replaceWith('TN')"></a>
+<div><a href="#work">Projects</a><a href="#levels">Levels</a><a href="#skills">Skills</a><a href="#story">Story</a><a href="#contact">Contact</a></div></nav>
 
-:root{
-  --bg:#04050c;
-  --bg1:#080a16;
-  --bg2:#0d1124;
-  --text:#eceaf6;
-  --muted:#8a8fa8;
-  --muted2:#b6bad0;
-  --gold:#e8b64c;
-  --gold2:#ffd98a;
-  --cyan:#2ee8c0;
-  --violet:#8b7cf6;
-  --rose:#f06a8a;
-  --border:rgba(255,255,255,.06);
-  --border2:rgba(255,255,255,.12);
-  --px:'Press Start 2P',monospace;
-}
-
-/* ─── SCROLL PROGRESS ─── */
-#progress{position:fixed;top:0;left:0;height:2px;width:0%;z-index:999;background:linear-gradient(90deg,var(--gold),var(--cyan));box-shadow:0 0 12px rgba(232,182,76,.6)}
-
-/* ─── CURSOR ─── */
-#cur-dot{position:fixed;z-index:9999;pointer-events:none;width:6px;height:6px;border-radius:50%;background:var(--gold2);transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s,opacity .25s}
-#cur-ring{position:fixed;z-index:9998;pointer-events:none;width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(232,182,76,.45);transform:translate(-50%,-50%);transition:width .22s,height .22s,border-color .22s,background .22s}
-body.hovering #cur-dot{width:12px;height:12px;background:var(--cyan);opacity:.9}
-body.hovering #cur-ring{width:58px;height:58px;border-color:rgba(46,232,192,.5);background:rgba(46,232,192,.05)}
-@media(hover:none){#cur-dot,#cur-ring{display:none}body{cursor:auto}}
-
-::-webkit-scrollbar{width:9px}
-::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:linear-gradient(var(--bg2),#1a2040);border-radius:9px;border:2px solid var(--bg)}
-::-webkit-scrollbar-thumb:hover{background:var(--gold)}
-
-#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
-
-/* subtle global grid texture */
-body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 100%)}
-
-/* ─── NAV ─── */
-nav{position:fixed;inset:0 0 auto;z-index:300;display:flex;align-items:center;justify-content:space-between;padding:1.3rem 5vw;transition:background .4s,border-color .4s,backdrop-filter .4s}
-nav.solid{background:rgba(4,5,12,.85);backdrop-filter:blur(20px) saturate(160%);border-bottom:1px solid var(--border)}
-.n-logo{display:flex;align-items:center;gap:.85rem}
-.n-logo svg{width:44px;height:32px;filter:drop-shadow(0 0 10px rgba(232,182,76,.35))}
-.n-logo .lt{font-family:var(--px);font-size:.72rem;letter-spacing:1px;line-height:1.5}
-.n-logo .lt b{color:var(--gold);font-weight:400}
-.n-logo .lt span{color:var(--muted)}
-.n-links{display:flex;align-items:center;gap:2.6rem}
-.n-links a{font-size:.74rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted2);font-weight:500;transition:color .3s;position:relative;padding:4px 0}
-.n-links a::after{content:'';position:absolute;left:0;bottom:-2px;width:0;height:1px;background:linear-gradient(90deg,var(--gold),var(--cyan));transition:width .35s ease}
-.n-links a:hover{color:var(--text)}
-.n-links a:hover::after{width:100%}
-.n-hire{padding:.6rem 1.6rem;border-radius:100px;border:1px solid rgba(232,182,76,.4);color:var(--gold2)!important;font-family:var(--px);font-size:.58rem!important;letter-spacing:1px!important;transition:background .3s,border-color .3s,box-shadow .3s!important}
-.n-hire:hover{background:rgba(232,182,76,.12)!important;border-color:var(--gold)!important;box-shadow:0 0 24px rgba(232,182,76,.25)}
-.n-hire::after{display:none!important}
-.n-burger{display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--border2);align-items:center;justify-content:center;flex-direction:column;gap:5px}
-.n-burger i{display:block;width:18px;height:1.5px;background:var(--text);transition:.3s}
-.n-burger.open i:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
-.n-burger.open i:nth-child(2){opacity:0}
-.n-burger.open i:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
-.m-menu{position:fixed;inset:0;z-index:290;background:rgba(4,5,12,.97);backdrop-filter:blur(24px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2rem;opacity:0;pointer-events:none;transition:opacity .4s}
-.m-menu.open{opacity:1;pointer-events:all}
-.m-menu a{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.4rem,9vw,3.6rem);letter-spacing:2px;color:var(--muted2);transition:color .3s,transform .3s}
-.m-menu a:hover{color:var(--gold);transform:translateX(8px)}
-
-/* ─── HERO ─── */
-.hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 5vw 6vh;overflow:hidden}
-.hero-grid-floor{position:absolute;left:-20%;right:-20%;bottom:-4px;height:42vh;pointer-events:none;perspective:600px;overflow:hidden;mask-image:linear-gradient(to top,#000 30%,transparent 95%)}
-.hero-grid-floor::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(232,182,76,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(232,182,76,.14) 1px,transparent 1px);background-size:56px 56px;transform:rotateX(64deg) translateY(18%);transform-origin:top;animation:gridMove 3.2s linear infinite;opacity:.5}
-@keyframes gridMove{from{background-position:0 0,0 0}to{background-position:0 56px,0 0}}
-.hero-orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;opacity:.5}
-.hero-orb.o1{width:520px;height:520px;background:radial-gradient(circle,rgba(232,182,76,.16),transparent 65%);top:-10%;right:-8%}
-.hero-orb.o2{width:460px;height:460px;background:radial-gradient(circle,rgba(139,124,246,.13),transparent 65%);bottom:10%;left:-10%}
-.hero-orb.o3{width:380px;height:380px;background:radial-gradient(circle,rgba(46,232,192,.1),transparent 65%);top:35%;left:38%}
-
-.hero-inner{position:relative;z-index:2;width:100%}
-.hero-badge{display:inline-flex;align-items:center;gap:12px;padding:9px 18px;border-radius:100px;border:1px solid rgba(46,232,192,.3);background:rgba(46,232,192,.06);font-family:var(--px);font-size:.58rem;letter-spacing:1.5px;color:var(--cyan);margin-bottom:2.2rem;opacity:0;animation:au .7s .3s ease both}
-.hero-badge .pulse{width:8px;height:8px;border-radius:50%;background:var(--cyan);animation:pdot 1.6s ease-in-out infinite}
-@keyframes pdot{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(46,232,192,.5)}50%{opacity:.6;box-shadow:0 0 0 6px rgba(46,232,192,0)}}
-.hero-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(4.6rem,13.5vw,15rem);line-height:.88;letter-spacing:1px;opacity:0;animation:au .9s .5s ease both}
-.hero-name .ln1{display:block}
-.hero-name .ln2{display:block;background:linear-gradient(92deg,var(--gold) 10%,var(--gold2) 45%,var(--cyan) 90%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 30px rgba(232,182,76,.2))}
-.hero-role{font-family:var(--px);font-size:clamp(.62rem,1.4vw,.85rem);letter-spacing:2px;color:var(--muted2);margin-top:1.6rem;min-height:1.6em;opacity:0;animation:au .8s .9s ease both}
-.hero-role .tw{color:var(--gold2)}
-.hero-role .tw::after{content:'▌';color:var(--cyan);animation:blink 1s steps(1) infinite;margin-left:2px}
-@keyframes blink{50%{opacity:0}}
-.hero-desc{max-width:520px;font-size:1rem;line-height:1.9;color:var(--muted2);font-weight:300;margin-top:1.6rem;opacity:0;animation:au .8s 1.05s ease both}
-.hero-desc strong{color:var(--text);font-weight:500}
-.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.4rem;opacity:0;animation:au .8s 1.2s ease both}
-.btn-solid{display:inline-flex;align-items:center;gap:12px;padding:1rem 2.5rem;border-radius:100px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#140e02;font-weight:700;font-size:.9rem;letter-spacing:.4px;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s;box-shadow:0 10px 44px rgba(232,182,76,.25)}
-.btn-solid:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 18px 60px rgba(232,182,76,.42)}
-.btn-line{display:inline-flex;align-items:center;gap:12px;padding:1rem 2.5rem;border-radius:100px;border:1px solid var(--border2);color:var(--text);font-size:.9rem;transition:border-color .3s,transform .3s,background .3s}
-.btn-line:hover{border-color:rgba(46,232,192,.45);background:rgba(46,232,192,.05);transform:translateY(-2px)}
-.hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;margin-top:4.5rem;padding-top:2rem;border-top:1px solid var(--border);opacity:0;animation:au .8s 1.4s ease both;flex-wrap:wrap;gap:2rem}
-.hero-stats{display:flex;gap:clamp(2rem,5vw,4.5rem);flex-wrap:wrap}
-.s-val{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.6rem,4.5vw,4rem);line-height:1;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.s-lbl{font-size:.72rem;color:var(--muted);margin-top:6px;letter-spacing:.5px;text-transform:uppercase}
-.scroll-hint{display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--px);font-size:.52rem;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
-.scroll-line{width:1px;height:56px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scPulse 2.2s ease-in-out infinite}
-@keyframes scPulse{0%,100%{opacity:1;transform:scaleY(1)}50%{opacity:.35;transform:scaleY(.6)}}
-.hero-float{position:absolute;z-index:1;padding:10px 18px;border-radius:14px;border:1px solid var(--border2);background:rgba(13,17,36,.7);backdrop-filter:blur(10px);font-family:var(--px);font-size:.55rem;letter-spacing:1.5px;color:var(--muted2);opacity:0;animation:au 1s 1.6s ease both,flt 7s ease-in-out infinite}
-.hero-float.f1{top:22%;right:12%}
-.hero-float.f2{top:44%;right:26%;animation-delay:1.8s,0s}
-.hero-float.f3{bottom:30%;right:8%;animation-delay:2s,2s}
-@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-
-/* ─── MARQUEE ─── */
-.mq-wrap{position:relative;z-index:1;overflow:hidden;padding:1.8rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg1)}
-.mq-inner{display:flex;gap:3rem;width:max-content;animation:mq 30s linear infinite}
-.mq-wrap:hover .mq-inner{animation-play-state:paused}
-.mq-item{display:flex;align-items:center;gap:12px;font-family:'Bebas Neue',sans-serif;font-size:1.15rem;letter-spacing:3px;color:var(--muted);white-space:nowrap;transition:color .3s}
-.mq-item:hover{color:var(--gold2)}
-.mq-dot{color:var(--gold);font-size:.6rem}
-@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@keyframes au{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
-
-/* ─── SECTIONS ─── */
-.sec{position:relative;z-index:1;padding:8rem 5vw}
-.sec-alt{background:linear-gradient(180deg,transparent,var(--bg1) 12%,var(--bg1) 88%,transparent)}
-.s-tag{display:inline-flex;align-items:center;gap:14px;font-family:var(--px);font-size:.58rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:1.4rem}
-.s-tag::before{content:'';width:26px;height:1px;background:var(--gold)}
-.s-head{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.2rem,6vw,6rem);letter-spacing:1px;line-height:.95;margin-bottom:1.2rem}
-.s-head em{font-style:normal;background:linear-gradient(92deg,var(--gold),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.s-sub{max-width:560px;color:var(--muted2);font-size:.98rem;line-height:1.85;font-weight:300;margin-bottom:4rem}
-.watermark{position:absolute;top:4rem;right:-1rem;font-family:'Bebas Neue',sans-serif;font-size:clamp(6rem,14vw,13rem);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.05);pointer-events:none;user-select:none;letter-spacing:4px;white-space:nowrap}
-
-.rv{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1)}
-.rv.on{opacity:1;transform:translateY(0)}
-
-/* ─── ABOUT ─── */
-.about-band{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:5rem;padding:7rem 5vw;background:var(--bg1);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.ab-text h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.6rem,4vw,4.2rem);line-height:.95;letter-spacing:1px;margin-bottom:1.6rem}
-.ab-text h2 em{font-style:normal;color:var(--gold)}
-.ab-text p{color:var(--muted2);line-height:1.95;font-size:.97rem;font-weight:300;margin-bottom:1.1rem}
-.ab-text p strong{color:var(--text);font-weight:500}
-.ab-pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:2rem}
-.ab-pill{padding:8px 18px;border-radius:100px;border:1px solid var(--border2);font-size:.8rem;color:var(--muted2);transition:border-color .3s,color .3s,background .3s}
-.ab-pill:hover{border-color:rgba(232,182,76,.4);color:var(--gold2);background:rgba(232,182,76,.05)}
-.ab-cards{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;align-content:start}
-.ab-card{padding:2rem;border-radius:18px;border:1px solid var(--border);background:var(--bg2);position:relative;overflow:hidden;transition:border-color .4s,transform .4s,box-shadow .4s}
-.ab-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0,rgba(232,182,76,.08),transparent 65%);opacity:0;transition:opacity .4s}
-.ab-card:hover{border-color:rgba(232,182,76,.25);transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,.35)}
-.ab-card:hover::before{opacity:1}
-.ab-card .pxl{font-family:var(--px);font-size:.52rem;letter-spacing:1.5px;color:var(--cyan);margin-bottom:1rem;display:block}
-.ab-num{font-family:'Bebas Neue',sans-serif;font-size:3.2rem;line-height:1;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.ab-lbl{font-size:.8rem;color:var(--muted);margin-top:8px;line-height:1.5}
-.ab-card ul{margin-top:.8rem}
-.ab-card li{font-size:.82rem;color:var(--muted2);padding:.3rem 0 .3rem 1.3rem;position:relative;line-height:1.6}
-.ab-card li::before{content:'▸';position:absolute;left:0;color:var(--gold);font-size:.7rem;top:.45rem}
-
-/* ─── SERVICES ─── */
-.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
-.svc-card{padding:2.4rem 2rem;border-radius:20px;border:1px solid var(--border);background:var(--bg1);position:relative;overflow:hidden;transition:border-color .45s,transform .45s cubic-bezier(.4,0,.2,1),background .45s}
-.svc-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--cyan));transform:scaleX(0);transform-origin:left;transition:transform .55s cubic-bezier(.4,0,.2,1)}
-.svc-card:hover::after{transform:scaleX(1)}
-.svc-card:hover{border-color:rgba(232,182,76,.22);transform:translateY(-7px);background:var(--bg2)}
-.svc-ico{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;border:1px solid;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
-.svc-card:hover .svc-ico{transform:scale(1.1) rotate(-5deg)}
-.svc-ico svg{width:24px;height:24px}
-.svc-name{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.5px;margin-bottom:.6rem}
-.svc-desc{font-size:.86rem;color:var(--muted);line-height:1.7;font-weight:300}
-.svc-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:1.4rem}
-.stag{padding:4px 13px;border-radius:100px;font-size:.72rem;font-weight:500;background:rgba(232,182,76,.07);color:rgba(255,217,138,.85);border:1px solid rgba(232,182,76,.16);transition:all .3s}
-.stag.t{background:rgba(46,232,192,.07);color:rgba(46,232,192,.8);border-color:rgba(46,232,192,.16)}
-.stag.v{background:rgba(139,124,246,.08);color:rgba(160,150,255,.85);border-color:rgba(139,124,246,.18)}
-
-/* ─── CLIENTS ─── */
-.cli-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
-.cli-card{border-radius:20px;border:1px solid var(--border);background:var(--bg1);padding:1.8rem;position:relative;overflow:hidden;transition:border-color .45s,transform .45s cubic-bezier(.4,0,.2,1),box-shadow .45s;display:flex;flex-direction:column}
-.cli-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0,rgba(46,232,192,.06),transparent 60%);opacity:0;transition:opacity .45s}
-.cli-card:hover{border-color:rgba(46,232,192,.28);transform:translateY(-7px);box-shadow:0 24px 60px rgba(0,0,0,.4)}
-.cli-card:hover::before{opacity:1}
-.cli-top{display:flex;align-items:center;gap:1rem;margin-bottom:1.3rem}
-.fav-wrap{width:52px;height:52px;border-radius:14px;background:var(--bg2);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;transition:transform .5s cubic-bezier(.34,1.56,.64,1),box-shadow .4s;position:relative}
-.cli-card:hover .fav-wrap{transform:scale(1.12) rotate(-4deg);box-shadow:0 8px 28px rgba(46,232,192,.2)}
-.fav-wrap img{width:30px;height:30px;object-fit:contain}
-.fav-fb{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--gold);display:none}
-.cli-name{font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:.5px;line-height:1.1}
-.cli-domain{font-size:.7rem;color:var(--muted);margin-top:3px;letter-spacing:.3px;word-break:break-all}
-.cli-cat{display:inline-flex;align-self:flex-start;margin-top:auto;padding:6px 14px;border-radius:100px;font-size:.68rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);background:rgba(46,232,192,.07);border:1px solid rgba(46,232,192,.2);margin-top:1.4rem}
-.cli-go{position:absolute;top:1.6rem;right:1.6rem;width:34px;height:34px;border-radius:50%;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;color:var(--muted2);transition:all .35s cubic-bezier(.34,1.56,.64,1);background:rgba(13,17,36,.6)}
-.cli-go svg{transition:transform .3s}
-.cli-card:hover .cli-go{background:rgba(232,182,76,.14);border-color:var(--gold);color:var(--gold2);transform:scale(1.1)}
-.cli-card:hover .cli-go svg{transform:translate(2px,-2px)}
-
-/* ─── WORK (bento) ─── */
-.proj-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1.4rem}
-.pc{border-radius:24px;border:1px solid var(--border);background:var(--bg1);overflow:hidden;position:relative;transition:transform .55s cubic-bezier(.4,0,.2,1),border-color .55s,box-shadow .55s;cursor:pointer}
-.pc:hover{transform:translateY(-10px);border-color:rgba(232,182,76,.3);box-shadow:0 36px 90px rgba(0,0,0,.5)}
-.pc.c7{grid-column:span 7}
-.pc.c5{grid-column:span 5}
-.pc.c4{grid-column:span 4}
-.pv{height:220px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.pc.c7 .pv{height:270px}
-.pv-bg{position:absolute;inset:-40px;transition:transform .8s ease}
-.pc:hover .pv-bg{transform:scale(1.07)}
-.pv-over{position:absolute;inset:0;background:linear-gradient(to top,var(--bg1) 0%,rgba(0,0,0,.25) 100%);z-index:1}
-.pv-icon-wrap{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:22px;backdrop-filter:blur(14px);transition:transform .5s cubic-bezier(.34,1.56,.64,1),box-shadow .4s}
-.pc:hover .pv-icon-wrap{transform:scale(1.14) translateY(-8px)}
-.pv-icon-wrap svg{width:38px;height:38px}
-.pbadge{position:absolute;top:1.1rem;right:1.1rem;z-index:3;padding:5px 14px;border-radius:100px;font-size:.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;backdrop-filter:blur(8px)}
-.live{background:rgba(46,232,192,.12);color:var(--cyan);border:1px solid rgba(46,232,192,.3)}
-.aug{background:rgba(232,182,76,.1);color:var(--gold2);border:1px solid rgba(232,182,76,.25)}
-.pb{padding:1.7rem 1.9rem 2rem;position:relative}
-.pt{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.5px;margin-bottom:.5rem;transition:color .3s}
-.pc:hover .pt{color:var(--gold2)}
-.pd{font-size:.85rem;color:var(--muted);line-height:1.75;margin-bottom:1.2rem;font-weight:300}
-.ptags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.2rem}
-.ptag{padding:4px 12px;border-radius:100px;font-size:.7rem;background:rgba(255,255,255,.04);border:1px solid var(--border2);color:var(--muted2);transition:border-color .3s,color .3s}
-.pc:hover .ptag{border-color:rgba(232,182,76,.2);color:rgba(255,217,138,.8)}
-.plink{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;color:var(--cyan);letter-spacing:.4px;margin-right:1rem;transition:gap .3s}
-.plink:hover{gap:13px;color:var(--gold2)}
-.p-open{position:absolute;bottom:1.9rem;right:1.9rem;width:44px;height:44px;border-radius:50%;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;color:var(--muted2);transition:all .35s cubic-bezier(.34,1.56,.64,1);background:rgba(13,17,36,.7);backdrop-filter:blur(8px)}
-.p-open svg{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
-.pc:hover .p-open{background:rgba(232,182,76,.14);border-color:var(--gold);color:var(--gold2);transform:scale(1.14);box-shadow:0 6px 24px rgba(232,182,76,.3)}
-.pc:hover .p-open svg{transform:rotate(45deg) scale(1.1)}
-
-/* ─── EXPERIENCE ─── */
-.exp-wrap{display:grid;grid-template-columns:230px 1fr;gap:5rem}
-.exp-nav{position:sticky;top:120px;align-self:start;display:flex;flex-direction:column}
-.en-item{display:flex;align-items:center;gap:12px;padding:.95rem 0;border-bottom:1px solid var(--border);transition:all .3s;color:var(--muted);cursor:pointer}
-.en-item.on{color:var(--gold)}
-.en-dot{width:8px;height:8px;border-radius:2px;background:var(--border2);flex-shrink:0;transition:all .3s}
-.en-item.on .en-dot{background:var(--gold);box-shadow:0 0 12px rgba(232,182,76,.5)}
-.en-co{font-size:.85rem;font-weight:500}
-.en-yr{font-size:.66rem;color:var(--muted);margin-left:auto;letter-spacing:.5px}
-.exp-list{display:flex;flex-direction:column;gap:1.3rem}
-.exp-card{padding:2.4rem;border-radius:22px;border:1px solid var(--border);background:var(--bg1);position:relative;overflow:hidden;transition:border-color .5s,background .5s,transform .5s cubic-bezier(.4,0,.2,1)}
-.exp-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--gold),var(--cyan));transform:scaleY(0);transform-origin:top;transition:transform .55s cubic-bezier(.4,0,.2,1)}
-.exp-card:hover{border-color:rgba(232,182,76,.2);background:var(--bg2);transform:translateX(6px)}
-.exp-card:hover::before{transform:scaleY(1)}
-.ec-per{font-family:var(--px);font-size:.52rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem;display:block}
-.ec-role{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:.5px;margin-bottom:.3rem;line-height:1.05}
-.ec-co{font-size:.88rem;color:var(--muted2);margin-bottom:1.3rem}
-.ec-pts li{font-size:.88rem;color:var(--muted2);padding:.34rem 0 .34rem 1.4rem;position:relative;line-height:1.7}
-.ec-pts li::before{content:'';position:absolute;left:0;top:.72em;width:6px;height:6px;background:var(--gold);opacity:.6;transform:rotate(45deg)}
-.exp-list.interacted .exp-card{opacity:.35}
-.exp-list.interacted .exp-card.sel{opacity:1}
-.exp-card.sel{border-color:rgba(232,182,76,.28)!important;background:var(--bg2)}
-
-/* ─── PLUGINS STRIP ─── */
-.plug-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:20px;overflow:hidden}
-.plug-item{background:var(--bg1);padding:2rem 1.8rem;position:relative;overflow:hidden;transition:background .4s}
-.plug-item::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet));transform:scaleX(0);transform-origin:left;transition:transform .5s}
-.plug-item:hover{background:var(--bg2)}
-.plug-item:hover::after{transform:scaleX(1)}
-.plug-name{font-family:'Bebas Neue',sans-serif;font-size:1.15rem;letter-spacing:.5px;margin-bottom:.5rem}
-.plug-desc{font-size:.76rem;color:var(--muted);line-height:1.6;font-weight:300}
-
-/* ─── CONTACT ─── */
-.contact-sec{position:relative;z-index:1;text-align:center;padding:9rem 5vw;background:radial-gradient(ellipse 70% 55% at 50% 100%,rgba(232,182,76,.09),transparent 70%),var(--bg1);border-top:1px solid var(--border)}
-.ct-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.4rem,8vw,7.5rem);letter-spacing:2px;line-height:.92;margin-bottom:1.4rem}
-.ct-h em{font-style:normal;background:linear-gradient(92deg,var(--gold),var(--gold2),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.ct-sub{color:var(--muted2);font-size:1rem;line-height:1.8;max-width:520px;margin:0 auto 3rem;font-weight:300}
-.ct-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem}
-.chip{display:inline-flex;align-items:center;gap:12px;padding:1rem 1.9rem;border-radius:100px;border:1px solid var(--border2);background:var(--bg2);font-size:.88rem;color:var(--text);font-weight:500;transition:border-color .35s,transform .35s,box-shadow .35s;position:relative;overflow:hidden}
-.chip::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(232,182,76,.1),rgba(46,232,192,.06));opacity:0;transition:opacity .35s}
-.chip:hover{border-color:rgba(232,182,76,.45);transform:translateY(-4px);box-shadow:0 16px 44px rgba(0,0,0,.4)}
-.chip:hover::before{opacity:1}
-.chip svg{width:18px;height:18px;flex-shrink:0;position:relative}
-.chip span{position:relative}
-
-footer{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:2.2rem 5vw;border-top:1px solid var(--border);background:var(--bg)}
-.f-logo{font-family:var(--px);font-size:.62rem;color:var(--muted);letter-spacing:1px}
-.f-logo b{color:var(--gold)}
-.f-copy{font-size:.78rem;color:var(--muted)}
-.f-lnks{display:flex;gap:2rem}
-.f-lnks a{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);transition:color .3s}
-.f-lnks a:hover{color:var(--gold2)}
-
-/* ─── MODAL ─── */
-#modal-wrap{position:fixed;inset:0;z-index:800;display:flex;align-items:center;justify-content:center;padding:1.5rem;opacity:0;pointer-events:none;transition:opacity .4s ease}
-#modal-wrap.open{opacity:1;pointer-events:all}
-#modal-backdrop{position:absolute;inset:0;background:rgba(4,5,12,.9);backdrop-filter:blur(24px)}
-#modal-box{position:relative;z-index:1;width:100%;max-width:880px;max-height:90vh;overflow-y:auto;border-radius:28px;border:1px solid var(--border2);background:var(--bg1);transform:translateY(44px) scale(.95);transition:transform .5s cubic-bezier(.34,1.1,.64,1)}
-#modal-wrap.open #modal-box{transform:translateY(0) scale(1)}
-.modal-close{position:sticky;top:0;z-index:10;display:flex;justify-content:flex-end;padding:1.4rem 1.6rem;background:linear-gradient(to bottom,var(--bg1) 55%,transparent)}
-.mc-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;color:var(--muted2);transition:all .3s}
-.mc-btn:hover{border-color:rgba(240,106,138,.55);color:var(--rose);transform:rotate(90deg);background:rgba(240,106,138,.08)}
-.modal-inner{padding:0 2.6rem 3rem}
-.mhero{border-radius:20px;overflow:hidden;margin-bottom:2rem;position:relative;min-height:240px;display:flex;align-items:flex-end}
-.mhero-bg{position:absolute;inset:0;transition:transform 8s ease}
-.mhero:hover .mhero-bg{transform:scale(1.04)}
-.mhero-over{position:absolute;inset:0;background:linear-gradient(to top,var(--bg1) 0%,rgba(4,5,12,.4) 60%,transparent 100%)}
-.mhero-content{position:relative;z-index:2;padding:2.4rem;width:100%}
-.mhero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:100px;font-size:.62rem;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;margin-bottom:1rem;font-family:var(--px)}
-.mhero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.6rem,5vw,4.2rem);letter-spacing:1px;line-height:.92;margin-bottom:.8rem}
-.mhero-sub{font-size:.92rem;color:var(--muted2);line-height:1.8;font-weight:300;max-width:600px}
-.m-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-bottom:2rem}
-.m-block{padding:1.9rem;border-radius:16px;background:var(--bg2);border:1px solid var(--border)}
-.m-block h3{font-family:var(--px);font-size:.55rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:1.2rem}
-.m-block.gold h3{color:var(--gold)}
-.m-block.cyan h3{color:var(--cyan)}
-.m-block li{font-size:.86rem;color:var(--muted2);padding:.4rem 0 .4rem 1.5rem;position:relative;line-height:1.7}
-.m-block li::before{content:'';position:absolute;left:2px;top:.75em;width:6px;height:6px;transform:rotate(45deg)}
-.m-block.gold li::before{background:var(--gold)}
-.m-block.cyan li::before{background:var(--cyan)}
-.m-stack{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.8rem}
-.ms-tag{padding:6px 15px;border-radius:100px;font-size:.75rem;font-weight:600;border:1px solid;transition:all .3s}
-.modal-cta{display:inline-flex;align-items:center;gap:10px;padding:.95rem 2.3rem;border-radius:100px;font-weight:700;font-size:.86rem;transition:transform .3s,box-shadow .3s}
-.modal-cta:hover{transform:translateY(-3px)}
-.cta-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#140e02;box-shadow:0 10px 36px rgba(232,182,76,.25)}
-
-@keyframes au{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
-
-@media(max-width:1100px){
-  .svc-grid{grid-template-columns:repeat(2,1fr)}
-  .cli-grid{grid-template-columns:repeat(2,1fr)}
-  .plug-grid{grid-template-columns:repeat(3,1fr)}
-}
-@media(max-width:900px){
-  .about-band{grid-template-columns:1fr}
-  .exp-wrap{grid-template-columns:1fr;gap:2.5rem}
-  .exp-nav{position:static;flex-direction:row;overflow-x:auto;gap:1.5rem;padding-bottom:.5rem}
-  .en-item{border-bottom:none;white-space:nowrap;padding:.6rem 0}
-  .en-yr{display:none}
-  .n-links{display:none}
-  .n-burger{display:flex}
-  .pc.c7,.pc.c5,.pc.c4{grid-column:span 12}
-  .hero-float{display:none}
-}
-@media(max-width:640px){
-  .svc-grid{grid-template-columns:1fr}
-  .cli-grid{grid-template-columns:1fr}
-  .plug-grid{grid-template-columns:1fr 1fr}
-  .hero-stats{gap:1.8rem}
-  .footer-wrap,.f-lnks{display:none}
-  .modal-inner{padding:0 1.4rem 2.2rem}
-  .m-detail-grid{grid-template-columns:1fr}
-}
-</style>
-</head>
-<body>
-
-<div id="progress"></div>
-<div id="cur-dot"></div>
-<div id="cur-ring"></div>
-<canvas id="bg-canvas"></canvas>
-
-<!-- pixel logo defs -->
-<svg width="0" height="0" style="position:absolute">
-  <defs>
-    <g id="pxlogo" fill="#e8b64c">
-      <rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/>
-      <rect x="2" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/>
-      <rect x="6" y="0" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/>
-    </g>
-  </defs>
-</svg>
-
-<!-- NAV -->
-<nav id="nav">
-  <a href="#home" class="n-logo">
-    <img src="logo.png" alt="Tushar Narad — DevTech" style="height:46px;width:auto;filter:drop-shadow(0 0 12px rgba(232,182,76,.3))">
-  </a>
-  <div class="n-links">
-    <a href="#work">Work</a>
-    <a href="#clients">Clients</a>
-    <a href="#about">About</a>
-    <a href="#experience">Experience</a>
-    <a href="#contact">Contact</a>
-    <a href="#contact" class="n-hire">HIRE ME</a>
-  </div>
-  <button class="n-burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
-</nav>
-<div class="m-menu" id="mmenu">
-  <a href="#work">Work</a>
-  <a href="#clients">Clients</a>
-  <a href="#about">About</a>
-  <a href="#experience">Experience</a>
-  <a href="#contact">Contact</a>
-</div>
-
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="hero-orb o1"></div>
-  <div class="hero-orb o2"></div>
-  <div class="hero-orb o3"></div>
-  <div class="hero-grid-floor"></div>
-  <span class="hero-float f1">WORDPRESS</span>
-  <span class="hero-float f2">WOOCOMMERCE</span>
-  <span class="hero-float f3">PHP · OOP</span>
-
-  <div class="hero-inner">
-    <div class="hero-badge"><span class="pulse"></span>OPEN FOR WORK — REMOTE WORLDWIDE</div>
-    <h1 class="hero-name">
-      <span class="ln1">TUSHAR</span>
-      <span class="ln2">NARAD</span>
-    </h1>
-    <div class="hero-role"><span class="tw" id="tw">WordPress Developer</span></div>
-    <p class="hero-desc">
-      I build <strong>fast, conversion-focused WordPress websites</strong> — custom themes, plugins and
-      WooCommerce stores — for businesses across <strong>Australia, the USA, the Philippines and India</strong>.
-      <strong>40+ production sites delivered</strong> with PageSpeed scores of 89–90.
-    </p>
-    <div class="hero-ctas">
-      <a href="#work" class="btn-solid">View My Work
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-      </a>
-      <a href="#contact" class="btn-line">Let's Talk</a>
-    </div>
-    <div class="hero-bottom">
-      <div class="hero-stats">
-        <div><div class="s-val"><span class="cnt" data-to="40">0</span>+</div><div class="s-lbl">Sites Delivered</div></div>
-        <div><div class="s-val"><span class="cnt" data-to="3.5" data-dec="1">0</span>+</div><div class="s-lbl">Years Experience</div></div>
-        <div><div class="s-val"><span class="cnt" data-to="90">0</span></div><div class="s-lbl">Avg PageSpeed</div></div>
-        <div><div class="s-val"><span class="cnt" data-to="1.8" data-dec="1">0</span>s</div><div class="s-lbl">Avg LCP</div></div>
-      </div>
-      <div class="scroll-hint"><span>Scroll</span><div class="scroll-line"></div></div>
-    </div>
-  </div>
+<section class="hero" id="top">
+<span class="float" data-s=".35" style="top:22%;left:8%">&lt;?php ?&gt;</span><span class="float" data-s="-.25" style="top:30%;right:9%">add_action()</span><span class="float" data-s=".5" style="bottom:18%;left:14%">+1UP SEO</span>
+<div data-s=".25"><h1>TUSHAR<br>NARAD</h1></div>
+<div class="role" id="role">WordPress Developer</div>
+<p>WordPress developer building fast custom themes, plugins and WooCommerce stores for businesses in Australia, the USA, the Philippines and India.</p>
+<div><a class="btn" href="#work">View projects</a><a class="btn" href="resume.pdf" target="_blank">Download CV</a></div>
+<div class="stats"><div><b data-n="40">40</b><span>websites delivered (+)</span></div><div><b data-n="3.5">3.5</b><span>years of experience</span></div><div><b data-n="90">90</b><span>PageSpeed up to</span></div><div><b data-n="1.8">1.8</b><span>seconds LCP, from</span></div></div>
 </section>
 
-<!-- MARQUEE -->
-<div class="mq-wrap">
-  <div class="mq-inner" id="mq"></div>
-</div>
+<div class="mq"><div>Custom themes ◆ Custom plugins ◆ WooCommerce ◆ Core Web Vitals ◆ Technical SEO ◆ React.js ◆ Payment gateways ◆ Custom themes ◆ Custom plugins ◆ WooCommerce ◆ Core Web Vitals ◆ Technical SEO ◆ React.js ◆ Payment gateways ◆ </div></div>
+<section id="about"><h2>Why work with me</h2><div class="why">
+<div class="card rv"><h3>For clients</h3><p>Fast, mobile-friendly sites built to bring enquiries, with forms, payments and support after launch.</p></div>
+<div class="card rv"><h3>For recruiters</h3><p>3.5 years in WordPress and PHP, custom plugin work, plus React.js and Node.js. MCA graduate.</p></div>
+<div class="card rv"><h3>How I work</h3><p>Requirements, design build, testing, deployment and ongoing support, handled from start to finish.</p></div></div></section>
+<section id="work"><div class="wm" data-w>QUESTS QUESTS</div><h2>Main quests</h2><div id="quests"></div><div class="grid" id="more"></div></section>
+<section id="levels"><div class="wm" data-w>LEVELS LEVELS</div><h2>Level select</h2><div class="grid" id="sites"></div></section>
+<section id="skills"><div class="wm" data-w>SKILLS SKILLS</div><h2>Weapon upgrades</h2><div class="skills" id="sk"></div></section>
+<section id="story"><div class="wm" data-w>STORY STORY</div><h2>The story so far</h2><ol>
+<li class="rv"><small>Jul 2025 to Dec 2026</small><h3>Associate Software Developer</h3>Maxlence Consulting. 40+ websites for Australian trades businesses, custom plugins, CRM and payment integrations.</li>
+<li class="rv"><small>May 2024 to Jun 2025</small><h3>WordPress and React Developer</h3>Ideas2Goal Technologies. Themes, Elementor widgets, Contact Form 7 workflows and React interfaces.</li>
+<li class="rv"><small>Oct 2023 to May 2024</small><h3>WordPress and PHP Developer</h3>Inaarch Technology. Custom templates, forms and database-backed features.</li>
+<li class="rv"><small>Mar 2023 to Aug 2023</small><h3>Intern to full-time WordPress Developer</h3>Zappkode Solution.</li>
+<li class="rv"><small>Education</small><h3>MCA (2023) and BCA (2021)</h3>Suryadatta Institute, Pune (CGPA 7.84) and Prerna College, Nagpur (CGPA 6.40).</li></ol></section>
 
-<!-- ABOUT -->
-<div class="about-band" id="about">
-  <div class="ab-text">
-    <p class="s-tag">01 // About</p>
-    <h2 class="rv">WordPress developer<br>behind <em>40+ live sites</em></h2>
-    <p class="rv">I'm a <strong>WordPress Developer</strong> with 3.5 years of experience building custom themes and plugins and delivering production websites for clients in Australia, the USA, the Philippines and India.</p>
-    <p class="rv">I specialize in <strong>custom plugin development</strong> — multi-PDF downloads, donation payment gateways, quote-request and lead-capture systems — plus <strong>Core Web Vitals optimization</strong> that achieves LCP of 1.8–1.9s and PageSpeed scores of 89–90 on client sites.</p>
-    <p class="rv">Currently an <strong>Associate Software Developer at Maxlence Consulting</strong>, delivering WordPress solutions for Australian trades and service businesses — from requirements to deployment and ongoing support.</p>
-    <div class="ab-pills rv">
-      <span class="ab-pill">PHP (OOP)</span><span class="ab-pill">WooCommerce</span><span class="ab-pill">Custom Plugins</span><span class="ab-pill">REST APIs</span><span class="ab-pill">Core Web Vitals</span><span class="ab-pill">Technical SEO</span><span class="ab-pill">React.js</span><span class="ab-pill">AI-Assisted Dev</span>
-    </div>
-  </div>
-  <div class="ab-cards">
-    <div class="ab-card rv">
-      <span class="pxl">LV.05 // EDUCATION</span>
-      <div class="ab-num">MCA</div>
-      <div class="ab-lbl">Master of Computer Applications<br>Suryadatta Institute, Pune · 2023 · <strong style="color:var(--gold2)">CGPA 7.84</strong></div>
-    </div>
-    <div class="ab-card rv" style="transition-delay:.1s">
-      <span class="pxl">LV.04 // EDUCATION</span>
-      <div class="ab-num">BCA</div>
-      <div class="ab-lbl">Bachelor of Computer Applications<br>Prerna College, Nagpur · 2021 · CGPA 6.40</div>
-    </div>
-    <div class="ab-card rv" style="grid-column:span 2;transition-delay:.2s">
-      <span class="pxl">NOW RUNNING // CURRENT ROLE</span>
-      <div class="ab-num" style="font-size:2rem;line-height:1.1">Associate Software Developer</div>
-      <div class="ab-lbl" style="margin-top:.6rem">Maxlence Consulting · Jul 2025 — Present · Remote<br><br>Delivering 40+ WordPress websites for Australian trades and service businesses — plumbing, roofing, carpentry, construction, electrical.</div>
-      <ul>
-        <li>Custom plugins: multi-PDF download, donation gateways, quote &amp; lead capture</li>
-        <li>Core Vitals Pro — speed &amp; Core Web Vitals optimization plugin</li>
-        <li>Payment gateways, CRM workflows, WebP optimization</li>
-      </ul>
-    </div>
-  </div>
-</div>
-
-<!-- SERVICES -->
-<section class="sec sec-alt" id="services">
-  <span class="watermark" data-plx="0.12">SERVICES</span>
-  <p class="s-tag">02 // Services</p>
-  <h2 class="s-head rv">What I <em>build</em></h2>
-  <p class="s-sub rv">End-to-end WordPress development — from pixel-perfect custom themes to powerful plugins that capture leads and process payments.</p>
-  <div class="svc-grid">
-    <div class="svc-card rv">
-      <div class="svc-ico" style="color:var(--gold);border-color:rgba(232,182,76,.3);background:rgba(232,182,76,.07)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-      </div>
-      <div class="svc-name">Custom Themes</div>
-      <div class="svc-desc">Bespoke, responsive WordPress themes built from scratch — fast, SEO-ready and designed to convert visitors into leads.</div>
-      <div class="svc-tags"><span class="stag">HTML5</span><span class="stag">CSS3</span><span class="stag">PHP</span><span class="stag t">Gutenberg</span></div>
-    </div>
-    <div class="svc-card rv" style="transition-delay:.08s">
-      <div class="svc-ico" style="color:var(--cyan);border-color:rgba(46,232,192,.3);background:rgba(46,232,192,.07)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-      </div>
-      <div class="svc-name">Custom Plugins</div>
-      <div class="svc-desc">Purpose-built plugins for lead capture, payments, downloads and automation — clean OOP PHP with proper hooks &amp; filters.</div>
-      <div class="svc-tags"><span class="stag t">PHP OOP</span><span class="stag t">WP APIs</span><span class="stag">JavaScript</span><span class="stag v">Shortcodes</span></div>
-    </div>
-    <div class="svc-card rv" style="transition-delay:.16s">
-      <div class="svc-ico" style="color:var(--violet);border-color:rgba(139,124,246,.3);background:rgba(139,124,246,.07)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-      </div>
-      <div class="svc-name">WooCommerce</div>
-      <div class="svc-desc">Online stores, booking systems and checkout flows — product customization, payment gateways and conversion-focused UX.</div>
-      <div class="svc-tags"><span class="stag v">WooCommerce</span><span class="stag">PayPal</span><span class="stag">Stripe</span><span class="stag t">Razorpay</span></div>
-    </div>
-    <div class="svc-card rv" style="transition-delay:.04s">
-      <div class="svc-ico" style="color:var(--cyan);border-color:rgba(34,211,238,.3);background:rgba(34,211,238,.07)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-      </div>
-      <div class="svc-name">Speed &amp; Core Web Vitals</div>
-      <div class="svc-desc">Performance audits, image optimization and CWV fixes — delivering LCP of 1.8–1.9s and PageSpeed scores of 89–90.</div>
-      <div class="svc-tags"><span class="stag t">Core Web Vitals</span><span class="stag">WebP</span><span class="stag">Caching</span><span class="stag v">PageSpeed</span></div>
-    </div>
-    <div class="svc-card rv" style="transition-delay:.12s">
-      <div class="svc-ico" style="color:var(--gold);border-color:rgba(232,182,76,.3);background:rgba(232,182,76,.07)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      </div>
-      <div class="svc-name">Technical SEO</div>
-      <div class="svc-desc">Schema markup, meta architecture, site speed and crawlability foundations that help client sites rank and convert.</div>
-      <div class="svc-tags"><span class="stag">Schema</span><span class="stag t">Meta</span><span class="stag">Sitemap</span><span class="stag v">Analytics</span></div>
-    </div>
-    <div class="svc-card rv" style="transition-delay:.2s">
-      <div class="svc-ico" style="color:var(--rose);border-color:rgba(240,106,138,.3);background:rgba(240,106,138,.07)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4c0 2-1.5 3-2 4h-4c-.5-1-2-2-2-4a4 4 0 0 1 4-4z"/><path d="M12 14v3M8 21h8M9 17h6"/></svg>
-      </div>
-      <div class="svc-name">AI-Assisted Development</div>
-      <div class="svc-desc">ChatGPT-powered workflows for faster builds — code generation, debugging, research and documentation, always human-reviewed.</div>
-      <div class="svc-tags"><span class="stag v">ChatGPT</span><span class="stag">Debugging</span><span class="stag">Docs</span><span class="stag t">Research</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- CLIENTS -->
-<section class="sec" id="clients">
-  <span class="watermark" data-plx="0.1">CLIENTS</span>
-  <p class="s-tag">03 // Live Client Websites</p>
-  <h2 class="s-head rv">Sites I've <em>shipped</em></h2>
-  <p class="s-sub rv">A selection of live WordPress websites delivered for clients across Australia, the USA and India — built for lead generation, speed and clean presentation.</p>
-  <div class="cli-grid" id="cliGrid"></div>
-</section>
-
-<!-- SELECTED WORK -->
-<section class="sec sec-alt" id="work">
-  <span class="watermark" data-plx="0.12">SELECTED WORK</span>
-  <p class="s-tag">04 // Selected Work</p>
-  <h2 class="s-head rv">Featured <em>projects</em></h2>
-  <div class="proj-grid">
-
-    <div class="pc c7 rv" data-pid="loc">
-      <div class="pv" style="background:linear-gradient(135deg,#030e18,#051c2c)">
-        <div class="pv-bg" style="background:radial-gradient(circle at 70% 30%,rgba(46,232,192,.18) 0%,transparent 60%),radial-gradient(circle at 20% 80%,rgba(29,100,200,.14) 0%,transparent 55%)"></div>
-        <div class="pv-icon-wrap" style="background:rgba(46,232,192,.1);border:1px solid rgba(46,232,192,.22);box-shadow:0 8px 32px rgba(46,232,192,.15)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="3"/><circle cx="12" cy="13" r="4"/><path d="M6 6h.01M9 6h.01"/></svg>
-        </div>
-        <div class="pv-over"></div>
-        <span class="pbadge live">● Live</span>
-      </div>
-      <div class="pb">
-        <div class="pt">Laundry on Call (LOC)</div>
-        <div class="pd">On-demand laundry marketplace in production — merchant listings, order management, coupons, subscriptions and multi-language support.</div>
-        <div class="ptags"><span class="ptag">PHP</span><span class="ptag">MySQL</span><span class="ptag">JavaScript</span><span class="ptag">HTML5</span></div>
-        <a href="https://projectmaxlence.com.au/project/loc/" target="_blank" rel="noopener" class="plink" onclick="event.stopPropagation()">View Live
-          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-        <button class="p-open" onclick="event.stopPropagation();openModal('loc')"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-      </div>
-    </div>
-
-    <div class="pc c5 rv" data-pid="ats" style="transition-delay:.1s">
-      <div class="pv" style="background:linear-gradient(135deg,#07050f,#120e24)">
-        <div class="pv-bg" style="background:radial-gradient(circle at 60% 40%,rgba(139,124,246,.24) 0%,transparent 60%)"></div>
-        <div class="pv-icon-wrap" style="background:rgba(139,124,246,.1);border:1px solid rgba(139,124,246,.22);box-shadow:0 8px 32px rgba(139,124,246,.18)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--violet)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        </div>
-        <div class="pv-over"></div>
-      </div>
-      <div class="pb">
-        <div class="pt">ATS Dashboard</div>
-        <div class="pd">Applicant Tracking System in React.js with PrimeReact — candidate pipeline views and recruitment workflows.</div>
-        <div class="ptags"><span class="ptag">React.js</span><span class="ptag">PrimeReact</span><span class="ptag">REST API</span></div>
-        <button class="p-open" onclick="event.stopPropagation();openModal('ats')"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-      </div>
-    </div>
-
-    <div class="pc c4 rv" style="transition-delay:.06s" data-pid="dhundh">
-      <div class="pv" style="background:linear-gradient(135deg,#100800,#1e1000)">
-        <div class="pv-bg" style="background:radial-gradient(circle at 50% 40%,rgba(232,182,76,.18) 0%,transparent 55%)"></div>
-        <div class="pv-icon-wrap" style="background:rgba(232,182,76,.1);border:1px solid rgba(232,182,76,.22);box-shadow:0 8px 32px rgba(232,182,76,.16)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
-        </div>
-        <div class="pv-over"></div>
-        <span class="pbadge aug">India</span>
-      </div>
-      <div class="pb">
-        <div class="pt">Dhundh Restaurant</div>
-        <div class="pd">WooCommerce bookings with PhonePe payment gateway integration.</div>
-        <div class="ptags"><span class="ptag">WooCommerce</span><span class="ptag">PhonePe</span></div>
-        <button class="p-open" onclick="event.stopPropagation();openModal('dhundh')"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-      </div>
-    </div>
-
-    <div class="pc c4 rv" style="transition-delay:.14s" data-pid="realestate">
-      <div class="pv" style="background:linear-gradient(135deg,#080614,#12101e)">
-        <div class="pv-bg" style="background:radial-gradient(circle at 65% 35%,rgba(232,182,76,.16) 0%,transparent 55%),radial-gradient(circle at 25% 75%,rgba(139,124,246,.12) 0%,transparent 45%)"></div>
-        <div class="pv-icon-wrap" style="background:rgba(232,182,76,.09);border:1px solid rgba(232,182,76,.2);box-shadow:0 8px 32px rgba(232,182,76,.14)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4M10 10h4M10 14h4M10 18h4"/></svg>
-        </div>
-        <div class="pv-over"></div>
-      </div>
-      <div class="pb">
-        <div class="pt">Real Estate Platform</div>
-        <div class="pd">Property listing platform with search &amp; filters, custom theme and lead generation system.</div>
-        <div class="ptags"><span class="ptag">WordPress</span><span class="ptag">PHP</span><span class="ptag">Custom Theme</span></div>
-        <button class="p-open" onclick="event.stopPropagation();openModal('realestate')"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-      </div>
-    </div>
-
-    <div class="pc c4 rv" style="transition-delay:.2s" data-pid="atacama">
-      <div class="pv" style="background:linear-gradient(135deg,#06040e,#100b20)">
-        <div class="pv-bg" style="background:radial-gradient(circle at 55% 45%,rgba(168,85,247,.2) 0%,transparent 55%)"></div>
-        <div class="pv-icon-wrap" style="background:rgba(168,85,247,.09);border:1px solid rgba(168,85,247,.2);box-shadow:0 8px 32px rgba(168,85,247,.16)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-        </div>
-        <div class="pv-over"></div>
-      </div>
-      <div class="pb">
-        <div class="pt">Atacama Pro Store</div>
-        <div class="pd">Full eCommerce store with Elementor Pro, WooCommerce and PayPal integration.</div>
-        <div class="ptags"><span class="ptag">WooCommerce</span><span class="ptag">Elementor Pro</span><span class="ptag">PayPal</span></div>
-        <button class="p-open" onclick="event.stopPropagation();openModal('atacama')"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-      </div>
-    </div>
-
-    <div class="pc c4 rv" style="transition-delay:.26s" data-pid="kohinoor">
-      <div class="pv" style="background:linear-gradient(135deg,#0d0508,#1c0a10)">
-        <div class="pv-bg" style="background:radial-gradient(circle at 50% 40%,rgba(240,106,138,.16) 0%,transparent 55%)"></div>
-        <div class="pv-icon-wrap" style="background:rgba(240,106,138,.09);border:1px solid rgba(240,106,138,.2);box-shadow:0 8px 32px rgba(240,106,138,.15)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--rose)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        </div>
-        <div class="pv-over"></div>
-        <span class="pbadge live">● Live</span>
-      </div>
-      <div class="pb">
-        <div class="pt">KohinoorTez Publishing</div>
-        <div class="pd">Book publisher website — catalog, author pages and enquiry flows for an Indian publishing house.</div>
-        <div class="ptags"><span class="ptag">WordPress</span><span class="ptag">Custom Theme</span><span class="ptag">SEO</span></div>
-        <button class="p-open" onclick="event.stopPropagation();openModal('kohinoor')"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section class="sec" id="experience">
-  <span class="watermark" data-plx="0.1">CAREER</span>
-  <p class="s-tag">05 // Experience</p>
-  <h2 class="s-head rv">The story <em>so far</em></h2>
-  <div class="exp-wrap">
-    <div class="exp-nav" id="expNav">
-      <div class="en-item on" data-e="0"><span class="en-dot"></span><span class="en-co">Maxlence</span><span class="en-yr">2025—</span></div>
-      <div class="en-item" data-e="1"><span class="en-dot"></span><span class="en-co">Ideas2Goal</span><span class="en-yr">24—25</span></div>
-      <div class="en-item" data-e="2"><span class="en-dot"></span><span class="en-co">Inaarch</span><span class="en-yr">23—24</span></div>
-      <div class="en-item" data-e="3"><span class="en-dot"></span><span class="en-co">Zappkode</span><span class="en-yr">23</span></div>
-    </div>
-    <div class="exp-list">
-      <div class="exp-card rv on">
-        <span class="ec-per">Jul 2025 — Present · Remote</span>
-        <div class="ec-role">Associate Software Developer</div>
-        <div class="ec-co">Maxlence Consulting</div>
-        <ul class="ec-pts">
-          <li>Delivered 40+ WordPress websites for Australian trades and service businesses — plumbing, roofing, carpentry, construction, electrical — from requirements to deployment and support.</li>
-          <li>Built custom plugins in PHP &amp; JavaScript: multi-PDF download, custom blog template, donation payment gateway, quote-request and lead-capture forms.</li>
-          <li>Developed Core Vitals Pro (speed &amp; Core Web Vitals plugin) and Universal Blog Layout (reusable single-post template plugin).</li>
-          <li>Integrated payment gateways and CRM workflows; WebP image optimization delivering LCP of 1.8–1.9s and PageSpeed scores of 89–90.</li>
-        </ul>
-      </div>
-      <div class="exp-card rv">
-        <span class="ec-per">May 2024 — Jun 2025 · Nagpur</span>
-        <div class="ec-role">WordPress &amp; React Developer</div>
-        <div class="ec-co">Ideas2Goal Technologies</div>
-        <ul class="ec-pts">
-          <li>Built and customized WordPress websites, reusable layouts and theme components with Contact Form 7 workflows and Elementor widgets.</li>
-          <li>Handled responsive design, debugging, cross-browser testing and deployment.</li>
-          <li>Developed React.js interface features alongside WordPress work.</li>
-        </ul>
-      </div>
-      <div class="exp-card rv">
-        <span class="ec-per">Oct 2023 — May 2024 · Nagpur</span>
-        <div class="ec-role">WordPress &amp; PHP Developer</div>
-        <div class="ec-co">Inaarch Technology</div>
-        <ul class="ec-pts">
-          <li>Developed WordPress and PHP sites with custom templates, forms and database-backed features.</li>
-          <li>Customized themes and plugins; resolved site issues and performance bottlenecks.</li>
-        </ul>
-      </div>
-      <div class="exp-card rv">
-        <span class="ec-per">Mar 2023 — Aug 2023 · Nagpur</span>
-        <div class="ec-role">WordPress Developer (Intern → Full-time)</div>
-        <div class="ec-co">Zappkode Solution</div>
-        <ul class="ec-pts">
-          <li>Converted from intern to full-time after delivering WordPress, PHP and responsive website customization work.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PLUGINS / CUSTOM WORK -->
-<section class="sec sec-alt" style="padding-top:4rem;padding-bottom:4rem">
-  <p class="s-tag">06 // Custom Plugins &amp; Tools</p>
-  <h2 class="s-head rv" style="margin-bottom:3rem">Built <em>in-house</em></h2>
-  <div class="plug-grid">
-    <div class="plug-item rv"><div class="plug-name">Multi-PDF Download</div><div class="plug-desc">Gated multi-file PDF downloads for client resource hubs.</div></div>
-    <div class="plug-item rv" style="transition-delay:.06s"><div class="plug-name">Donation Gateway</div><div class="plug-desc">Payment-enabled donation forms with Razorpay processing.</div></div>
-    <div class="plug-item rv" style="transition-delay:.12s"><div class="plug-name">Lead Capture</div><div class="plug-desc">Quote-request and contact forms wired to CRM workflows.</div></div>
-    <div class="plug-item rv" style="transition-delay:.18s"><div class="plug-name">Core Vitals Pro</div><div class="plug-desc">Speed &amp; Core Web Vitals optimization plugin.</div></div>
-    <div class="plug-item rv" style="transition-delay:.24s"><div class="plug-name">Universal Blog</div><div class="plug-desc">Reusable single-post template plugin for any theme.</div></div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="contact-sec" id="contact">
-  <p class="s-tag" style="justify-content:center">07 // Contact</p>
-  <h2 class="ct-h rv">LET'S BUILD<br><em>something great</em></h2>
-  <p class="ct-sub rv">Need a WordPress site that loads fast and turns visitors into customers? I'm available for freelance projects and full-time remote roles.</p>
-  <div class="ct-chips rv">
-    <a href="tel:+919168060246" class="chip">
-      <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.5 10.81a19.79 19.79 0 01-3.07-8.66A2 2 0 012.41 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.16 6.16l.77-.77a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-      <span>+91 91680 60246</span>
-    </a>
-    <a href="mailto:tushar.narad57@gmail.com" class="chip">
-      <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-      <span>tushar.narad57@gmail.com</span>
-    </a>
-    <a href="https://linkedin.com/in/tushar-narad-188122217" target="_blank" rel="noopener" class="chip">
-      <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-      <span>LinkedIn</span>
-    </a>
-    <a href="https://github.com/tusharnarad" target="_blank" rel="noopener" class="chip">
-      <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
-      <span>GitHub</span>
-    </a>
-    <a href="https://tusharnarad.github.io" target="_blank" rel="noopener" class="chip">
-      <svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-      <span>tusharnarad.github.io</span>
-    </a>
-  </div>
-</section>
-
-<footer>
-  <div class="f-logo"><svg viewBox="0 0 12 7" width="30" height="18" style="vertical-align:-3px"><use href="#pxlogo"/></svg> <b>TUSHAR NARAD</b> · WP DEV</div>
-  <div class="f-copy">© <span id="yr">2026</span> Tushar Narad · Nagpur, India</div>
-  <div class="f-lnks"><a href="#home">Top</a><a href="#work">Work</a><a href="#clients">Clients</a><a href="#contact">Contact</a></div>
-</footer>
-
-<!-- MODAL -->
-<div id="modal-wrap">
-  <div id="modal-backdrop" onclick="closeModal()"></div>
-  <div id="modal-box">
-    <div class="modal-close">
-      <button class="mc-btn" onclick="closeModal()" aria-label="Close">
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-    <div class="modal-inner" id="modal-content"></div>
-  </div>
-</div>
+<section class="end" id="contact"><h2>Insert coin to continue</h2><p>Open to full-time roles and freelance projects.</p><br>
+<a class="btn" href="mailto:tushar.narad57@gmail.com">Email me</a><a class="btn" href="tel:+919168060246">+91 91680 60246</a><a class="btn" href="https://linkedin.com/in/tushar-narad-188122217" target="_blank">LinkedIn</a><a class="btn" href="https://github.com/tusharnarad" target="_blank">GitHub</a></section>
+<footer>© 2026 Tushar Narad, Nagpur</footer>
 
 <script>
-/* ═══════════ DATA ═══════════ */
-const CLIENTS = [
-  {name:'Morgan Roofing & Cladding', domain:'morganroofingandcladding.com.au', url:'https://morganroofingandcladding.com.au/', cat:'Roofing · Newcastle AU', letter:'M', hue:'rgba(46,232,192,.14)'},
-  {name:'Velaqua Plumbing', domain:'velaquaplumbing.com.au', url:'https://velaquaplumbing.com.au/', cat:'Plumbing · Melbourne AU', letter:'V', hue:'rgba(34,211,238,.14)'},
-  {name:'Assured Roofing', domain:'assuredroofing.com.au', url:'https://www.assuredroofing.com.au/', cat:'Roof Restoration · Melbourne AU', letter:'A', hue:'rgba(232,182,76,.14)'},
-  {name:'Hinterland Metal Roofing', domain:'hinterlandmetalroofing.com', url:'https://hinterlandmetalroofing.com/', cat:'Metal Roofing · AU', letter:'H', hue:'rgba(139,124,246,.16)'},
-  {name:'Waste Warriors Society', domain:'wastewarriors.org', url:'https://wastewarriors.org/', cat:'Non-profit · Australia', letter:'W', hue:'rgba(46,232,192,.12)'},
-  {name:'Vulcan Prosthetics', domain:'wearevulcan.com', url:'https://www.wearevulcan.com/', cat:'Health Tech · Myoelectric Hand', letter:'V', hue:'rgba(240,106,138,.13)'},
-  {name:'Sales Rain', domain:'new.salesrain.com', url:'https://new.salesrain.com/', cat:'Coworking · Seat Leasing', letter:'S', hue:'rgba(232,182,76,.12)'},
-  {name:'KohinoorTez', domain:'kohinoortez.com', url:'https://kohinoortez.com/', cat:'Book Publishing · India', letter:'K', hue:'rgba(240,106,138,.11)'},
-];
-
-const PROJECTS = {
-  loc:{
-    title:'Laundry on Call (LOC)', badge:'Live · Production', badgeCls:'live',
-    sub:'On-demand laundry marketplace connecting customers with local merchants — built with PHP, MySQL and vanilla JavaScript.',
-    hero:'linear-gradient(135deg,#030e18,#051c2c)', accent:'#2ee8c0',
-    stack:['PHP','MySQL','JavaScript','HTML5','CSS3'],
-    highlights:['Merchant listing & service-area management','Order lifecycle: booking → pickup → delivery → payment','Coupon system, subscriptions and multi-language (EN/ES/FR)','Admin dashboards for merchants, orders and payouts'],
-    link:'https://projectmaxlence.com.au/project/loc/', linkTxt:'View Live Project'
-  },
-  ats:{
-    title:'ATS Dashboard', badge:'React App', badgeCls:'aug',
-    sub:'Applicant Tracking System interface built with React.js and PrimeReact — candidate pipeline views and recruitment workflows.',
-    hero:'linear-gradient(135deg,#07050f,#120e24)', accent:'#8b7cf6',
-    stack:['React.js','PrimeReact','REST API','JavaScript'],
-    highlights:['Candidate pipeline kanban & table views','Role & requisition management','Interview scheduling workflows','Responsive dashboard layout system'],
-    link:null, linkTxt:null
-  },
-  dhundh:{
-    title:'Dhundh Restaurant & Pub', badge:'India · WooCommerce', badgeCls:'aug',
-    sub:'Restaurant and pub management platform with online ticket booking and PhonePe payment integration.',
-    hero:'linear-gradient(135deg,#100800,#1e1000)', accent:'#e8b64c',
-    stack:['React.js','Node.js','WooCommerce','PhonePe','MySQL'],
-    highlights:['Online table & event ticket booking','PhonePe payment gateway integration','Booking management & admin panel','Menu, pricing and availability controls'],
-    link:null, linkTxt:null
-  },
-  realestate:{
-    title:'Real Estate Platform', badge:'WordPress', badgeCls:'aug',
-    sub:'Advanced property listing platform with search, filtering and a lead generation system optimized for conversions.',
-    hero:'linear-gradient(135deg,#080614,#12101e)', accent:'#e8b64c',
-    stack:['WordPress','PHP','Custom Theme','Custom Plugin','MySQL'],
-    highlights:['Property search with filters (location, price, type)','Lead capture forms wired to CRM','Custom post types for listings & agents','SEO-optimized listing pages'],
-    link:null, linkTxt:null
-  },
-  atacama:{
-    title:'Atacama Pro Store', badge:'eCommerce', badgeCls:'aug',
-    sub:'Full-featured eCommerce store built with Elementor Pro, WooCommerce and PayPal integration.',
-    hero:'linear-gradient(135deg,#06040e,#100b20)', accent:'#c084fc',
-    stack:['WooCommerce','Elementor Pro','PayPal','WordPress'],
-    highlights:['Product catalog with categories & variations','PayPal checkout integration','Custom Elementor page designs','Order & inventory management'],
-    link:null, linkTxt:null
-  },
-  kohinoor:{
-    title:'KohinoorTez Publishing', badge:'Live · Publishing', badgeCls:'live',
-    sub:'Website for an Indian book publishing house — catalog browsing, author pages and enquiry flows.',
-    hero:'linear-gradient(135deg,#0d0508,#1c0a10)', accent:'#f06a8a',
-    stack:['WordPress','Custom Theme','PHP','Technical SEO'],
-    highlights:['Book catalog with category & author archives','Enquiry & bulk-order request forms','Mobile-first responsive design','Technical SEO foundation for organic discovery'],
-    link:'https://kohinoortez.com/', linkTxt:'Visit Live Site'
-  }
-};
-
-/* ═══════════ CLIENT GRID ═══════════ */
-const cliGrid = document.getElementById('cliGrid');
-CLIENTS.forEach((c,i)=>{
-  const el = document.createElement('a');
-  el.className = 'cli-card rv';
-  el.href = c.url; el.target = '_blank'; el.rel = 'noopener';
-  el.style.transitionDelay = (i*0.06)+'s';
-  el.innerHTML = `
-    <span class="cli-go"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-    <div class="cli-top">
-      <div class="fav-wrap">
-        <img src="https://www.google.com/s2/favicons?domain=${c.domain}&sz=128" alt="${c.name} favicon" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-        <span class="fav-fb">${c.letter}</span>
-      </div>
-      <div>
-        <div class="cli-name">${c.name}</div>
-        <div class="cli-domain">${c.domain}</div>
-      </div>
-    </div>
-    <span class="cli-cat">${c.cat}</span>`;
-  cliGrid.appendChild(el);
-});
-
-/* ═══════════ MARQUEE ═══════════ */
-const MQ = ['WORDPRESS','WOOCOMMERCE','CUSTOM PLUGINS','PHP OOP','ELEMENTOR PRO','CORE WEB VITALS','TECHNICAL SEO','REACT.JS','REST APIS','PAYMENT GATEWAYS','LEAD GENERATION','GUTENBERG'];
-const mq = document.getElementById('mq');
-const mqHTML = MQ.map(t=>`<span class="mq-item">${t}<span class="mq-dot">◆</span></span>`).join('');
-mq.innerHTML = mqHTML + mqHTML;
-
-/* ═══════════ CURSOR ═══════════ */
-const dot = document.getElementById('cur-dot'), ring = document.getElementById('cur-ring');
-let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
-addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
-(function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop)})();
-document.addEventListener('mouseover',e=>{document.body.classList.toggle('hovering',!!e.target.closest('a,button,.pc,.chip,.cli-card'))});
-
-/* ═══════════ NAV / MENU ═══════════ */
-const nav=document.getElementById('nav'), burger=document.getElementById('burger'), mmenu=document.getElementById('mmenu');
-addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
-burger.onclick=()=>{burger.classList.toggle('open');mmenu.classList.toggle('open')};
-mmenu.querySelectorAll('a').forEach(a=>a.onclick=()=>{burger.classList.remove('open');mmenu.classList.remove('open')});
-
-/* ═══════════ PROGRESS BAR ═══════════ */
-const prog=document.getElementById('progress');
-addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
-
-/* ═══════════ CANVAS PARTICLES ═══════════ */
-const cv=document.getElementById('bg-canvas'),ctx=cv.getContext('2d');
-let W,H,parts=[];
-function resize(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px'}
-resize();addEventListener('resize',resize);
-const N=Math.min(70,innerWidth/18|0);
-for(let i=0;i<N;i++)parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.6+.6,c:Math.random()<.75?'232,182,76':'46,232,192',a:Math.random()*.5+.15});
-(function draw(){
-  ctx.clearRect(0,0,W,H);
-  for(const p of parts){
-    p.x+=p.vx;p.y+=p.vy;
-    if(p.x<0||p.x>innerWidth)p.vx*=-1;if(p.y<0||p.y>innerHeight)p.vy*=-1;
-    ctx.beginPath();ctx.arc(p.x*devicePixelRatio,p.y*devicePixelRatio,p.r*devicePixelRatio,0,7);ctx.fillStyle=`rgba(${p.c},${p.a})`;ctx.fill();
-  }
-  for(let i=0;i<parts.length;i++)for(let j=i+1;j<parts.length;j++){
-    const a=parts[i],b=parts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
-    if(d<130){ctx.beginPath();ctx.moveTo(a.x*devicePixelRatio,a.y*devicePixelRatio);ctx.lineTo(b.x*devicePixelRatio,b.y*devicePixelRatio);ctx.strokeStyle=`rgba(232,182,76,${(1-d/130)*.08})`;ctx.lineWidth=devicePixelRatio;ctx.stroke()}
-  }
-  requestAnimationFrame(draw);
-})();
-
-/* ═══════════ REVEAL ═══════════ */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-
-/* ═══════════ COUNT-UP ═══════════ */
-const cio=new IntersectionObserver(es=>es.forEach(e=>{
-  if(!e.isIntersecting)return;cio.unobserve(e.target);
-  const el=e.target,to=parseFloat(el.dataset.to),dec=+(el.dataset.dec||0),t0=performance.now(),dur=1600;
-  (function tick(t){const p=Math.min((t-t0)/dur,1),ease=1-Math.pow(1-p,3),v=to*ease;
-    el.textContent=dec?v.toFixed(dec):Math.round(v);
-    if(p<1)requestAnimationFrame(tick)})(t0);
-}),{threshold:.6});
-document.querySelectorAll('.cnt').forEach(el=>cio.observe(el));
-
-/* ═══════════ PARALLAX WATERMARKS ═══════════ */
-const plx=[...document.querySelectorAll('[data-plx]')];
-let ticking=false;
-function par(){
-  ticking=false;
-  const vh=innerHeight;
-  plx.forEach(el=>{
-    const r=el.getBoundingClientRect();
-    if(r.bottom<-200||r.top>vh+200)return;
-    const off=(r.top+r.height/2-vh/2)*parseFloat(el.dataset.plx);
-    el.style.transform=`translateY(${off}px)`;
-  });
-}
-addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(par)}},{passive:true});
-par();
-
-/* ═══════════ TYPEWRITER ═══════════ */
-const roles=['WordPress Developer','Plugin Developer','WooCommerce Expert','Performance Nerd','AI-Assisted Builder'];
-const tw=document.getElementById('tw');let ri=0,ci=0,del=false;
-(function type(){
-  const w=roles[ri];
-  tw.textContent=w.slice(0,ci);
-  if(!del&&ci<w.length){ci++;setTimeout(type,55)}
-  else if(!del){del=true;setTimeout(type,1800)}
-  else if(ci>0){ci--;setTimeout(type,32)}
-  else{del=false;ri=(ri+1)%roles.length;setTimeout(type,400)}
-})();
-
-/* ═══════════ EXPERIENCE NAV ═══════════ */
-const enItems=[...document.querySelectorAll('.en-item')],expCards=[...document.querySelectorAll('.exp-card')],expList=document.querySelector('.exp-list');
-enItems.forEach(it=>it.onclick=()=>{
-  enItems.forEach(x=>x.classList.remove('on'));it.classList.add('on');
-  expList.classList.add('interacted');
-  const i=+it.dataset.e;
-  expCards.forEach((c,j)=>c.classList.toggle('sel',j===i));
-});
-
-/* ═══════════ MODAL ═══════════ */
-const mWrap=document.getElementById('modal-wrap'),mBox=document.getElementById('modal-box'),mContent=document.getElementById('modal-content');
-function openModal(id){
-  const p=PROJECTS[id];if(!p)return;
-  mContent.innerHTML=`
-    <div class="mhero" style="background:${p.hero}">
-      <div class="mhero-bg" style="background:radial-gradient(circle at 70% 30%,${p.accent}33 0%,transparent 60%)"></div>
-      <div class="mhero-over"></div>
-      <div class="mhero-content">
-        <span class="mhero-badge" style="background:${p.accent}22;color:${p.accent};border:1px solid ${p.accent}55">${p.badge}</span>
-        <h3 class="mhero-title" style="color:#fff">${p.title}</h3>
-        <p class="mhero-sub">${p.sub}</p>
-      </div>
-    </div>
-    <div class="m-stack">${p.stack.map(s=>`<span class="ms-tag" style="background:${p.accent}14;color:${p.accent};border-color:${p.accent}40">${s}</span>`).join('')}</div>
-    <div class="m-detail-grid">
-      <div class="m-block gold">
-        <h3>Key Highlights</h3>
-        <ul>${p.highlights.map(h=>`<li>${h}</li>`).join('')}</ul>
-      </div>
-      <div class="m-block cyan">
-        <h3>Deliverables</h3>
-        <ul>
-          <li>Custom WordPress development</li>
-          <li>Responsive, mobile-first build</li>
-          <li>Performance &amp; SEO optimization</li>
-          <li>Deployment &amp; client handover</li>
-        </ul>
-      </div>
-    </div>
-    ${p.link?`<a href="${p.link}" target="_blank" rel="noopener" class="modal-cta cta-gold">${p.linkTxt} →</a>`:''}`;
-  mWrap.classList.add('open');
-  document.body.style.overflow='hidden';
-}
-function closeModal(){mWrap.classList.remove('open');document.body.style.overflow=''}
-addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-// card click opens modal (except links/buttons inside)
-document.querySelectorAll('.pc[data-pid]').forEach(c=>{
-  c.addEventListener('click',e=>{
-    if(e.target.closest('a,button'))return;
-    openModal(c.dataset.pid);
-  });
-});
-
-/* ═══════════ MAGNETIC BUTTONS ═══════════ */
-document.querySelectorAll('.btn-solid,.btn-line').forEach(b=>{
-  b.addEventListener('mousemove',e=>{
-    const r=b.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
-    b.style.transform=`translate(${x*.15}px,${y*.2}px)`;
-  });
-  b.addEventListener('mouseleave',()=>b.style.transform='');
-});
-
-/* ═══════════ FOOTER YEAR ═══════════ */
-document.getElementById('yr').textContent=new Date().getFullYear();
-</script>
-</body>
-</html>
+const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
+const host=u=>new URL(u).hostname.replace('www.','');
+const shot=(u,n)=>`<a class="shot" href="${u}" target="_blank" rel="noopener" aria-label="Visit ${n}"><img alt="${n} home page" data-u="${u}"><span>Loading preview<br>${host(u)}</span></a>`;
+function load(i){const u=i.dataset.u,api=`https://s0.wp.com/mshots/v1/${encodeURIComponent(u)}?w=900&h=1400`;let t=0,local=true;
+i.onload=()=>{if(!local&&i.naturalWidth<=400){if(++t<8)setTimeout(()=>i.src=api+'&r='+t,4000);else if(t==8)i.src=`https://image.thum.io/get/width/900/crop/1400/${u}`;return}i.classList.add('ok')};
+i.onerror=()=>{if(local){local=false;i.src=api}};i.src=`shots/${host(u)}.jpg`}
+const main=[
+['Morgan Roofing & Cladding','https://morganroofingandcladding.com.au/','Lead-generating website for a roofing and cladding business.','WordPress, lead capture, responsive'],
+['Vulcan Prosthetics','https://www.wearevulcan.com/','Website for a health-tech company making a myoelectric hand.','WordPress, health tech'],
+['Waste Warriors Society','https://wastewarriors.org/','Website for a non-profit working on waste management.','WordPress, non-profit'],
+['Atacamapro','https://atacamapro.com/','Online store with product catalogue and checkout.','WooCommerce, PayPal, Elementor Pro']];
+$('#quests').innerHTML=main.map(p=>`<article class="quest rv">${shot(p[1],p[0])}<div><h3>${p[0]}</h3><p>${p[2]}</p><div class="tags">${p[3]}</div><a class="btn" href="${p[1]}" target="_blank" rel="noopener">Visit site</a></div></article>`).join('');
+$('#more').innerHTML=[
+['Laundry on Call','On-demand laundry marketplace with merchants, orders, coupons, subscriptions and multiple languages.','PHP, MySQL, JavaScript'],
+['Dhundh','Restaurant and pub management with online ticket booking.','React, Node.js, WooCommerce, PhonePe'],
+['Core Vitals Pro','Plugin for speed and Core Web Vitals optimisation.','PHP, JavaScript, WordPress APIs'],
+['Universal Blog Layout','Reusable single-post template plugin.','WordPress, PHP'],
+['Payment and lead plugins','Donation gateway, multi-PDF download and quote-request forms.','PHP, Razorpay, Contact Form 7']]
+.map(p=>`<div class="card rv"><h3>${p[0]}</h3><p>${p[1]}</p><div class="tags">${p[2]}</div></div>`).join('');
+$('#sites').innerHTML=[
+['Velaqua Plumbing','https://velaquaplumbing.com.au/'],['Assured Roofing','https://www.assuredroofing.com.au/'],['Hinterland Metal Roofing','https://hinterlandmetalroofing.com/'],['Sales Rain','https://new.salesrain.com/'],['KohinoorTez','https://kohinoortez.com/'],['RAD Carpentry','https://radcarpentry.com.au/'],['Sabcon Carpentry','https://sabconcarpentry.com.au/'],['Inspiring Building Projects','https://inspiringbp.com.au/'],['Direct Connection Services','https://directconnectionservices.com.au/'],['Statewide Carpentry','https://statewidecarpentryandbuilding.com/'],['Axis Electricals','https://axis-india.com/']]
+.map(p=>`<div class="card rv">${shot(p[1],p[0])}<h3>${p[0]}</h3></div>`).join('');
+$('#sk').innerHTML='Custom themes,Custom plugins,PHP OOP,WooCommerce,Gutenberg,Elementor Pro,Avada,MySQL,REST APIs,JavaScript,jQuery,React.js,Node.js,Core Web Vitals,Technical SEO,Razorpay,PayPal,Stripe,PhonePe,Git,AI-assisted development'.split(',').map(s=>`<button>${s}</button>`).join('');
+all('#sk button').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+all('.shot img').forEach(load);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.1});all('.rv').forEach(e=>io.observe(e));
+addEventListener('scroll',()=>{$('#bar').style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+'%';if(!calm){const y=Math.min(scrollY,innerHeight);all('[data-s]').forEach(e=>e.style.transform=`translateY(${y*e.dataset.s}px)`);all('[data-o]').forEach(e=>e.style.transform=`translateY(${scrollY*e.dataset.o}px)`);all('[data-w]').forEach(e=>e.style.transform=`translateX(${-Math.max(0,innerHeight-e.parentNode.getBoundingClientRect().top)*.15}px)`)}},{passive:true});
+if(!calm){
+all('[data-n]').forEach(e=>{const n=+e.dataset.n,t=performance.now();(function f(now){const k=Math.max(0,Math.min((now-t)/1500,1));e.textContent=(n*k).toFixed(n%1?1:0);if(k<1)requestAnimationFrame(f)})(t)});
+all('.shot').forEach(c=>{c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.transform=`perspective(800px) rotateY(${((e.clientX-r.left)/r.width-.5)*10}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*10}deg)`};c.onpointerleave=()=>c.style.transform=''})}
+const spy=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&all('nav div a').forEach(a=>a.classList.toggle('on',a.hash=='#'+x.target.id))),{rootMargin:'-45% 0px -50% 0px'});all('section[id]').forEach(e=>spy.observe(e));
+if(!calm){const R=['WordPress Developer','Plugin Developer','WooCommerce Developer','React and Node.js'];let r=0,n=R[0].length,d=-1;(function type(){n+=d;$('#role').textContent=R[r].slice(0,n)+'_';let w=d<0?40:80;if(n==0){d=1;r=(r+1)%R.length}else if(n==R[r].length){d=-1;w=1800}setTimeout(type,w)})()}
+const c=$('#fx'),g=c.getContext('2d');let W,H,mx=-999,my=-999;
+function draw(){g.clearRect(0,0,W,H);const S=48,o=calm?0:(scrollY*.3)%S;
+const pt=(x,y)=>{const dx=x-mx,dy=y-my,d=Math.hypot(dx,dy)||1,f=Math.max(0,1-d/180)*30;return[x+dx/d*f,y+dy/d*f]};
+g.strokeStyle='rgba(34,230,255,.11)';g.beginPath();
+for(let y=-o;y<H+S;y+=S)for(let x=0;x<=W;x+=12){const p=pt(x,y);x?g.lineTo(...p):g.moveTo(...p)}
+for(let x=0;x<W+S;x+=S)for(let y=0;y<=H;y+=12){const p=pt(x,y);y?g.lineTo(...p):g.moveTo(...p)}
+g.stroke()}
+function size(){W=c.width=innerWidth;H=c.height=innerHeight;draw()}size();addEventListener('resize',size);
+let q=0;const ask=()=>q||(q=requestAnimationFrame(()=>{q=0;draw()}));
+if(!calm){addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;ask()});addEventListener('scroll',ask,{passive:true})}
+</script></body></html>
